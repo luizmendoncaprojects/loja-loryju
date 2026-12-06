@@ -1,26 +1,121 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* Tema Loryju: branco com verde floresta. Sem modo escuro (identidade verde e branco). */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Marca: docs/brand-guidelines.md */
 :root {
+  --radius: 0.875rem;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #083d22;
+  --card: #ffffff;
+  --card-foreground: #083d22;
+  --popover: #ffffff;
+  --popover-foreground: #083d22;
+  --primary: #0b6b3a;
+  --primary-foreground: #ffffff;
+  --secondary: #ddf2e3;
+  --secondary-foreground: #083d22;
+  --muted: #f2faf4;
+  --muted-foreground: #4a6b58;
+  --accent: #ddf2e3;
+  --accent-foreground: #083d22;
+  --leaf: #0b6b3a;
+  --deep: #083d22;
+  --dot: #9fd3ae;
+  --destructive: #b42318;
+  --border: #cfe6d6;
+  --input: #a9d1b6;
+  --ring: #0b6b3a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-leaf: var(--leaf);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Assinatura visual: foto com topo em arco (vitrine / porta de provador).
+   Raio vertical em % da altura = metade da largura, por proporção. */
+@utility arch-3-4 {
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 0.75rem 0.75rem / 37.5% 37.5% 0.75rem 0.75rem;
+}
+@utility arch-4-5 {
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 1rem 1rem / 40% 40% 1rem 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Faixa de chips com rolagem horizontal sem barra visível */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Toldo listrado com barra em gomos (assinatura da marca). */
+@utility awning {
+  height: 2.75rem;
+  background: repeating-linear-gradient(90deg, var(--primary) 0 2.5rem, #fff 2.5rem 5rem);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
+    radial-gradient(circle at 50% 0, #000 1.2rem, #0000 1.25rem) bottom left / 2.5rem 1.25rem repeat-x;
+}
+
+/* Borda serrilhada de notinha, embaixo. */
+@utility receipt-edge {
+  padding-bottom: 0.5rem;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.5rem) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) bottom / 1rem 0.5rem repeat-x;
+}
+
+/* Degradê na diagonal com poá: bolinhas nos cantos, somindo no meio para não brigar com o conteúdo. */
+@utility dots {
+  background-image:
+    linear-gradient(135deg, #fff0 0%, #fff 38%, #fff 62%, #fff0 100%),
+    radial-gradient(var(--dot) 1.5px, #0000 2px),
+    radial-gradient(var(--dot) 1.5px, #0000 2px),
+    linear-gradient(135deg, var(--secondary) 0%, #fff 42%, #fff 58%, var(--secondary) 100%);
+  background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
+  background-position: 0 0, 0 0, 8px 8px, 0 0;
+  background-attachment: fixed;
 }
