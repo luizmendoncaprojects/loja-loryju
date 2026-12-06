@@ -7,7 +7,7 @@ import { normalizePhone, whatsappLink } from "@/lib/logic.ts";
 export const metadata: Metadata = { title: "Loryju | Links" };
 
 const item =
-  "flex min-h-16 items-center gap-4 rounded-full border-2 border-primary bg-background px-6 text-base font-semibold text-primary shadow-[0_4px_0_var(--primary)] transition-transform active:translate-y-1 active:shadow-none";
+  "flex min-h-16 items-center justify-center gap-3 rounded-full border-2 border-primary bg-background px-6 text-base font-semibold text-primary shadow-[0_4px_0_var(--primary)] transition-transform active:translate-y-1 active:shadow-none";
 
 /** Página de links para a bio do Instagram. */
 export default function Beacon() {
